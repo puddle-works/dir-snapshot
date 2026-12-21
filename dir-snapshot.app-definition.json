@@ -1,0 +1,23 @@
+{
+  "apiVersion": "puddleworks.dev/app-definition/v1",
+  "kind": "AppDefinition",
+  "extension": "@puddleworks/dir-snapshot",
+  "workflow": "@puddleworks/dir-snapshot",
+  "settings": [
+    {
+      "name": "directories",
+      "description": "The directories by name, as name=path separated by commas, such as vault=~/Notes/Vault,site=~/dev/site.",
+      "sensitive": false
+    },
+    {
+      "name": "leaveOut",
+      "description": "File and folder names, or paths relative to the directory, that are never in a snapshot, separated by commas. Default .obsidian,.git.",
+      "sensitive": false
+    },
+    {
+      "name": "checksums",
+      "description": "on to record a SHA-256 checksum for each file, which also finds moved files; off for size and modification time only.",
+      "sensitive": false
+    }
+  ]
+}

@@ -77,3 +77,75 @@ It holds one puddle: one extension with one bounded purpose.
 
 [adr]: https://github.com/puddle-works/puddleworks-apps/blob/main/docs/adr/ADR-004-one-repo-per-puddle.md
 [ui]: https://github.com/puddle-works/puddleworks-capture/blob/main/docs/adr/ADR-006-preact-on-the-server.md
+
+<!-- BEGIN puddleworks-factory app section -->
+# dir-snapshot
+
+Directory snapshot and diff guard. Built by puddleworks-factory from the app spec `dir-snapshot`;
+the specification below was agreed before it was handed over.
+
+Spec: [where it was agreed](http://127.0.0.1:3002/requests/baf3c788-a142-4fd2-8c94-3193c8c919fa), version 1, hash `c1bd0628efd05f4fd966d6e87dc0bce6dfeabd1ce96227c035ef72066e947f51`.
+
+## Bounded purpose
+
+Record a snapshot of a directory named in a setting (relative path, size and modification time per file, and a SHA-256 checksum when checksums are on), and compare it with the previous snapshot of the same name, listing the files added, removed, changed and moved.
+
+## Inputs (the run form)
+
+- `name` (string, required) — The name of a directory in the directories setting, such as vault.
+- `from` (integer, `0`) — The number of the older stored snapshot to compare; 0 means take a new snapshot and compare it with the previous one.
+- `to` (integer, `0`) — The number of the newer stored snapshot to compare with from; 0 means the latest stored one. Used only when from is given.
+
+## Settings (set once per model instance)
+
+- `directories` — The directories by name, as name=path separated by commas, such as vault=~/Notes/Vault,site=~/dev/site.
+- `leaveOut` — File and folder names, or paths relative to the directory, that are never in a snapshot, separated by commas. Default .obsidian,.git.
+- `checksums` — on to record a SHA-256 checksum for each file, which also finds moved files; off for size and modification time only.
+
+## Output
+
+One result per run: the directory name, the numbers and times of the two snapshots compared, counts of files added, removed, changed and moved, and the path of each, with its old path for a moved file and what differs (size, time or checksum) for a changed one. Moved files are listed only when both snapshots have checksums. Every snapshot taken is numbered and kept in swamp data. On the first snapshot of a name it says there is no earlier snapshot to compare with, and records this one. When nothing changed: "Nothing changed since the last snapshot." A name that is not in the setting is answered with the names that are. A directory that cannot be read in full is reported as such, and no snapshot is recorded.
+
+## Out of scope
+
+- Changing, restoring or moving any file in the directory
+- Finding backlinks to a note (a separate request)
+- Watching a directory continuously
+
+Anything on this list, or anything beyond the purpose above, needs a new
+spec. Do not add it here, and do not add permissions or secrets the
+settings above do not name.
+
+## Finishing the draft
+
+1. Replace the `run` stub in `extensions/models/dir_snapshot.ts` with the
+   real behaviour. Keep the argument names: the workflow and the run form
+   depend on them.
+2. Give `ResultSchema.items` the shape of the output above, and add tests for
+   the behaviour to `extensions/models/dir_snapshot_test.ts`. Leave the
+   generated tests as they are: they stub `run`, so they keep passing. Tests
+   of the behaviour call `run` directly with working settings.
+3. If the tests need permissions (`--allow-read`, `--allow-net`, …), add the
+   same flags to the "Test it" command in `README.md` and to the test commands
+   in `.github/workflows/ci.yml`, and, if the repo has a `Makefile`, to its
+   `test` target.
+4. `deno check` and `deno test` must pass before review.
+
+A web UI is Preact rendered on the server, written with `h()` in `.ts`,
+because the swamp registry rejects `.tsx`. The Factory's viewer works this
+way.
+
+## Recipe
+
+These phrases were agreed for this app:
+
+- "what changed in vault": The files added, removed and changed in the directory named vault since its previous snapshot, with counts.
+- "snapshot vault": The same, after recording a new snapshot.
+
+No recipe was drafted, so they don't reach it yet. The recipe's piece "name" is a word, and the example phrases can't show which word it is, so the pattern has to be written by hand.
+
+If the app can answer them with one method after all, write
+`workflows/workflow-dir-snapshot-recipe.yaml` by hand, list it in `manifest.yaml` and
+label the manifest `puddlerouter-recipe`. Readiness then checks it.
+
+<!-- END puddleworks-factory app section -->

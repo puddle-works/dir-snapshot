@@ -1,0 +1,102 @@
+{
+  "format": "puddleworks.dev/outcome-spec/v1",
+  "request": {
+    "id": "baf3c788-a142-4fd2-8c94-3193c8c919fa",
+    "title": "Directory snapshot and diff guard",
+    "initialDescription": "Snapshots a directory tree with sizes, mtimes or checksums and diffs it against a later snapshot to list added, changed, moved and removed files. It can also find backlinks before a move.\n\nDredge found this in 4 agent sessions (Amp and Claude Code) and suggests a behavior named @puddleworks/dir-snapshot. Scores out of 10: swampability 7.3, fun 5, enterprisiness 5.5. All are the same before/after directory snapshot diff..\n\nAmp (3):\n- https://ampcode.com/threads/T-01a1c5fe-727d-7074-b466-3f4f6f35f508\n- https://ampcode.com/threads/T-01a21e04-99fd-77ca-b563-aa2e93cd0702\n- https://ampcode.com/threads/T-01a1c65b-82f6-7743-9d67-c5facb02218d\nClaude Code (1):\n- (a local Claude Code session)",
+    "currentProcess": "Done by hand in Amp and Claude Code sessions today. (The commands are left out of this copy.)",
+    "url": "http://127.0.0.1:3002/requests/baf3c788-a142-4fd2-8c94-3193c8c919fa"
+  },
+  "specification": {
+    "version": 1,
+    "problemStatement": "Before and after a run that should not touch a directory, I record the file list with find and stat by hand, run the job, record it again and diff the two. I also grep for backlinks before moving a note. It is retyped every time and the listings are left in /tmp.",
+    "desiredOutcome": "A swamp behavior, @puddleworks/dir-snapshot, that records a snapshot of a named directory (path, size and modification time per file, optionally a checksum) in swamp data and compares it with the previous snapshot of the same directory, listing files added, removed, changed and moved. A recipe answers \"what changed in vault\" without calling a model.",
+    "scope": {
+      "in": [
+        "Directories named once in a setting, such as vault = (path hidden), with paths to leave out (default .obsidian and .git)",
+        "A snapshot: relative path, size and modification time per file, plus a SHA-256 checksum when asked",
+        "Comparing with the previous snapshot of the same name: added, removed, changed (size, time or checksum) and moved (same size and checksum, new path; only with checksums)",
+        "Keeping each snapshot in swamp data, so any two can be compared"
+      ],
+      "out": [
+        "Changing, restoring or moving any file in the directory",
+        "Finding backlinks to a note (a separate request)",
+        "Watching a directory continuously"
+      ]
+    },
+    "constraints": [
+      "Read-only on the directory: it writes only its own swamp data",
+      "Answered without calling any model"
+    ],
+    "assumptions": [
+      "The directories are local and readable"
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "AC1",
+        "text": "Asked \"what changed in vault\", it takes a new snapshot of the directory named vault and lists the files added, removed and changed since the previous snapshot"
+      },
+      {
+        "id": "AC2",
+        "text": "On the first snapshot of a name, it says there is no earlier snapshot to compare with and records this one"
+      },
+      {
+        "id": "AC3",
+        "text": "With checksums on, a file renamed without changes is listed as moved, not as removed and added"
+      },
+      {
+        "id": "AC4",
+        "text": "When nothing changed, the answer is \"Nothing changed since the last snapshot.\""
+      },
+      {
+        "id": "AC5",
+        "text": "Paths in the leave-out list never appear in a snapshot"
+      },
+      {
+        "id": "AC6",
+        "text": "A name that is not in the setting is answered with the names that are"
+      }
+    ],
+    "recipe": {
+      "examples": [
+        {
+          "phrase": "what changed in vault",
+          "answer": "The files added, removed and changed in the directory named vault since its previous snapshot, with counts."
+        },
+        {
+          "phrase": "snapshot vault",
+          "answer": "The same, after recording a new snapshot."
+        }
+      ],
+      "pieces": [
+        {
+          "name": "name",
+          "shape": "word"
+        }
+      ],
+      "whenEmpty": "Nothing changed since the last snapshot.",
+      "candidateExtensions": []
+    },
+    "effects": {
+      "kind": "read",
+      "changes": []
+    }
+  },
+  "agreement": {
+    "agreedBy": {
+      "name": "owner",
+      "email": ""
+    },
+    "agreedAt": "2026-11-30T16:36:06.952Z",
+    "specHash": "c1bd0628efd05f4fd966d6e87dc0bce6dfeabd1ce96227c035ef72066e947f51"
+  },
+  "participants": [
+    {
+      "role": "outcome_owner",
+      "name": "owner",
+      "email": ""
+    }
+  ],
+  "openQuestions": [],
+  "exportedAt": "2026-12-21T20:31:51.105Z"
+}

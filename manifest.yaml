@@ -1,0 +1,15 @@
+manifestVersion: 1
+name: "@puddleworks/dir-snapshot"
+version: "2026.12.21.1"
+description: "Record a snapshot of a directory named in a setting (relative path, size and modification time per file, and a SHA-256 checksum when checksums are on), and compare it with the previous snapshot of the same name, listing the files added, removed, changed and moved."
+repository: "https://github.com/puddle-works/dir-snapshot"
+license: MIT
+visibility: private
+additionalFiles:
+  - README.md
+  - LICENSE
+  - dir-snapshot.app-definition.json
+models:
+  - dir_snapshot.ts
+workflows:
+  - workflow-dir-snapshot.yaml

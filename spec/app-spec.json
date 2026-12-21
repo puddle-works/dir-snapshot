@@ -1,0 +1,83 @@
+{
+  "apiVersion": "puddleworks.dev/app-spec/v1",
+  "kind": "AppSpec",
+  "name": "dir-snapshot",
+  "title": "Directory snapshot and diff guard",
+  "specification": {
+    "purpose": "Record a snapshot of a directory named in a setting (relative path, size and modification time per file, and a SHA-256 checksum when checksums are on), and compare it with the previous snapshot of the same name, listing the files added, removed, changed and moved.",
+    "inputs": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "The name of a directory in the directories setting, such as vault.",
+        "required": true
+      },
+      {
+        "name": "from",
+        "type": "integer",
+        "description": "The number of the older stored snapshot to compare; 0 means take a new snapshot and compare it with the previous one.",
+        "required": false,
+        "default": 0
+      },
+      {
+        "name": "to",
+        "type": "integer",
+        "description": "The number of the newer stored snapshot to compare with from; 0 means the latest stored one. Used only when from is given.",
+        "required": false,
+        "default": 0
+      }
+    ],
+    "output": "One result per run: the directory name, the numbers and times of the two snapshots compared, counts of files added, removed, changed and moved, and the path of each, with its old path for a moved file and what differs (size, time or checksum) for a changed one. Moved files are listed only when both snapshots have checksums. Every snapshot taken is numbered and kept in swamp data. On the first snapshot of a name it says there is no earlier snapshot to compare with, and records this one. When nothing changed: \"Nothing changed since the last snapshot.\" A name that is not in the setting is answered with the names that are. A directory that cannot be read in full is reported as such, and no snapshot is recorded.",
+    "outOfScope": [
+      "Changing, restoring or moving any file in the directory",
+      "Finding backlinks to a note (a separate request)",
+      "Watching a directory continuously"
+    ],
+    "settings": [
+      {
+        "name": "directories",
+        "description": "The directories by name, as name=path separated by commas, such as vault=~/Notes/Vault,site=~/dev/site.",
+        "sensitive": false
+      },
+      {
+        "name": "leaveOut",
+        "description": "File and folder names, or paths relative to the directory, that are never in a snapshot, separated by commas. Default .obsidian,.git.",
+        "sensitive": false
+      },
+      {
+        "name": "checksums",
+        "description": "on to record a SHA-256 checksum for each file, which also finds moved files; off for size and modification time only.",
+        "sensitive": false
+      }
+    ],
+    "recipe": {
+      "examples": [
+        {
+          "phrase": "what changed in vault",
+          "answer": "The files added, removed and changed in the directory named vault since its previous snapshot, with counts."
+        },
+        {
+          "phrase": "snapshot vault",
+          "answer": "The same, after recording a new snapshot."
+        }
+      ],
+      "pieces": [
+        {
+          "name": "name",
+          "shape": "word"
+        }
+      ],
+      "whenEmpty": "Nothing changed since the last snapshot."
+    },
+    "recordedBy": "owner",
+    "recordedAt": "2026-11-30T16:36:06.952Z"
+  },
+  "delivery": {
+    "method": "packaged_script"
+  },
+  "source": {
+    "url": "http://127.0.0.1:3002/requests/baf3c788-a142-4fd2-8c94-3193c8c919fa",
+    "version": 1,
+    "specHash": "c1bd0628efd05f4fd966d6e87dc0bce6dfeabd1ce96227c035ef72066e947f51"
+  }
+}
