@@ -1,0 +1,47 @@
+{
+  "criteria": [
+    {
+      "id": "AC1",
+      "tests": [
+        "AC1: files added, removed and changed between two runs are listed with counts, and both snapshots kept",
+        "the recipe takes both agreed phrases, with or without closing punctuation",
+        "the recipe shows every line of a long answer, and the agreed text when nothing changed"
+      ]
+    },
+    {
+      "id": "AC2",
+      "tests": [
+        "AC2: the first run says there is no earlier snapshot and records this one"
+      ]
+    },
+    {
+      "id": "AC3",
+      "tests": [
+        "AC3: with checksums a renamed file is moved, and neither added nor removed",
+        "AC3: identical files moved are paired once each, the same file name first",
+        "AC3: a copy is added, not moved",
+        "AC3: without checksums a rename is added and removed, and moved is not counted"
+      ]
+    },
+    {
+      "id": "AC4",
+      "tests": [
+        "AC4: nothing changed gives no items and the agreed text",
+        "the recipe shows every line of a long answer, and the agreed text when nothing changed"
+      ]
+    },
+    {
+      "id": "AC5",
+      "tests": [
+        "AC5: left-out names at any depth and left-out paths are never in a snapshot",
+        "AC5: .obsidian and .git are left out when the setting is not given"
+      ]
+    },
+    {
+      "id": "AC6",
+      "tests": [
+        "AC6: an unknown name is answered with the names that are set, and nothing is recorded"
+      ]
+    }
+  ]
+}

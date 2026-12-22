@@ -1,0 +1,82 @@
+{
+  "extension": "@puddleworks/dir-snapshot",
+  "version": "2026.12.21.1",
+  "reviewedAt": "2026-12-22T06:47:47Z",
+  "dimensions": [
+    {
+      "id": "credentials-secrets",
+      "verdict": "pass",
+      "note": "No credentials are used or asked for; the three settings are not sensitive. Stored snapshots are read as bytes, so a file name that looks like a vault expression stays literal: tested, and seen in a real run."
+    },
+    {
+      "id": "logging-quality",
+      "verdict": "pass",
+      "note": "Nothing is logged, so nothing can leak; the result says what was done or why nothing was recorded. Low L3: no info lines on entry and completion."
+    },
+    {
+      "id": "error-handling",
+      "verdict": "pass",
+      "note": "Settings are checked and the comparison is made before anything is written. Unreadable paths are named with the reason and nothing is recorded. Files that vanish mid-walk are skipped and the root is checked again at the end. Low L1: a directory name holding '..' passes the settings check, then fails on swamp's own data-name error."
+    },
+    {
+      "id": "testing-completeness",
+      "verdict": "pass",
+      "note": "make test: 36 passed. AC1-AC6, from/to, unreadable paths, each kind of change, links, malformed settings, read-only and the recipe are tested, on real temp directories with an in-memory store. A real swamp store was exercised separately in a scratch repo."
+    },
+    {
+      "id": "idempotency-resilience",
+      "verdict": "pass",
+      "note": "Write order is snapshot, result, index, so a run cut off before the index repeats the comparison (F4, tested). An answer lost after the index is recovered with from/to, as the README says. Low L2 is the exception, for a very large change."
+    },
+    {
+      "id": "api-contracts",
+      "verdict": "na",
+      "note": "No HTTP or other external API calls; checked the imports and every Deno call."
+    },
+    {
+      "id": "resource-management",
+      "verdict": "pass",
+      "note": "Files are read as streams, which close when read to the end or on error; at most 16 are read at once. No temp files, subprocesses or connections. Links are not followed; sockets, pipes and devices are not opened."
+    },
+    {
+      "id": "published-surface-hygiene",
+      "verdict": "pass",
+      "note": "README, manifest, app definition and tests use placeholder paths such as ~/Notes/Vault. No personal home path, real host or account id was found in the commit; the only address is the local spec link on 127.0.0.1."
+    },
+    {
+      "id": "schema-strictness",
+      "verdict": "pass",
+      "note": "All schemas are plain z.object without passthrough. Result and index writes match their schemas field for field; tests parse the stored result with ResultSchema."
+    },
+    {
+      "id": "lifetime-gc",
+      "verdict": "pass",
+      "note": "Result, index and snapshot are infinite, keeping 20, 5 and 5 versions. Each snapshot has its own data name, so version collection never removes another snapshot, as the spec requires."
+    },
+    {
+      "id": "crud-completeness",
+      "verdict": "na",
+      "note": "One read-only run method; it manages no external resource to create, update, delete or sync."
+    },
+    {
+      "id": "preflight-checks",
+      "verdict": "na",
+      "note": "No method changes anything outside swamp's own data; settings are validated at the start of run."
+    },
+    {
+      "id": "instance-names",
+      "verdict": "pass",
+      "note": "result, index-<name> and snapshot-<name>-<number> cannot collide: the number is always the last part, and names that differ only in case are refused. Low L1 covers '..' in a name."
+    },
+    {
+      "id": "data-access",
+      "verdict": "pass",
+      "note": "Uses dataRepository.getContent instead of readResource on purpose (F8), since readResource would resolve vault expressions in file names. A missing reader is a clear error (F9, tested), and reads worked in a real swamp repo."
+    },
+    {
+      "id": "version-upgrades",
+      "verdict": "na",
+      "note": "First version, 2026.12.21.1; there is nothing to upgrade from. Manifest and model versions agree."
+    }
+  ]
+}
