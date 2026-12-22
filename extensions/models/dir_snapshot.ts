@@ -3,7 +3,16 @@
  *
  * Record a snapshot of a directory named in a setting (relative path, size and modification time per file, and a SHA-256 checksum when checksums are on), and compare it with the previous snapshot of the same name, listing the files added, removed, changed and moved.
  *
- * Output: One result per run: the directory name, the numbers and times of the two snapshots compared, counts of files added, removed, changed and moved, and the path of each, with its old path for a moved file and what differs (size, time or checksum) for a changed one. Moved files are listed only when both snapshots have checksums. Every snapshot taken is numbered and kept in swamp data. On the first snapshot of a name it says there is no earlier snapshot to compare with, and records this one. When nothing changed: "Nothing changed since the last snapshot." A name that is not in the setting is answered with the names that are. A directory that cannot be read in full is reported as such, and no snapshot is recorded.
+ * Output: One result per run: the directory name, the numbers and times of the
+ * two snapshots compared, counts of files added, removed, changed and moved,
+ * and the path of each, with its old path for a moved file and what differs
+ * (size, time or checksum) for a changed one. Moved files are listed only when
+ * both snapshots have checksums. Every snapshot taken is numbered and kept in
+ * swamp data. On the first snapshot of a name it says there is no earlier
+ * snapshot to compare with, and records this one. When nothing changed:
+ * "Nothing changed since the last snapshot." A name that is not in the setting
+ * is answered with the names that are. A directory that cannot be read in full
+ * is reported as such, and no snapshot is recorded.
  *
  * Out of scope:
  * - Changing, restoring or moving any file in the directory
@@ -79,7 +88,16 @@ const StampSchema = z.object({
 });
 
 /**
- * One run's result. One result per run: the directory name, the numbers and times of the two snapshots compared, counts of files added, removed, changed and moved, and the path of each, with its old path for a moved file and what differs (size, time or checksum) for a changed one. Moved files are listed only when both snapshots have checksums. Every snapshot taken is numbered and kept in swamp data. On the first snapshot of a name it says there is no earlier snapshot to compare with, and records this one. When nothing changed: "Nothing changed since the last snapshot." A name that is not in the setting is answered with the names that are. A directory that cannot be read in full is reported as such, and no snapshot is recorded.
+ * One run's result. One result per run: the directory name, the numbers and
+ * times of the two snapshots compared, counts of files added, removed, changed
+ * and moved, and the path of each, with its old path for a moved file and what
+ * differs (size, time or checksum) for a changed one. Moved files are listed
+ * only when both snapshots have checksums. Every snapshot taken is numbered
+ * and kept in swamp data. On the first snapshot of a name it says there is no
+ * earlier snapshot to compare with, and records this one. When nothing
+ * changed: "Nothing changed since the last snapshot." A name that is not in
+ * the setting is answered with the names that are. A directory that cannot be
+ * read in full is reported as such, and no snapshot is recorded.
  */
 export const ResultSchema = z.object({
   args: RunArgsSchema,
@@ -662,7 +680,17 @@ export const model = {
   resources: {
     result: {
       description:
-        'One result per run: the directory name, the numbers and times of the two snapshots compared, counts of files added, removed, changed and moved, and the path of each, with its old path for a moved file and what differs (size, time or checksum) for a changed one. Moved files are listed only when both snapshots have checksums. Every snapshot taken is numbered and kept in swamp data. On the first snapshot of a name it says there is no earlier snapshot to compare with, and records this one. When nothing changed: "Nothing changed since the last snapshot." A name that is not in the setting is answered with the names that are. A directory that cannot be read in full is reported as such, and no snapshot is recorded.',
+        "One result per run: the directory name, the numbers and times of the " +
+        "two snapshots compared, counts of files added, removed, changed and " +
+        "moved, and the path of each, with its old path for a moved file and " +
+        "what differs (size, time or checksum) for a changed one. Moved files " +
+        "are listed only when both snapshots have checksums. Every snapshot " +
+        "taken is numbered and kept in swamp data. On the first snapshot of a " +
+        "name it says there is no earlier snapshot to compare with, and records " +
+        'this one. When nothing changed: "Nothing changed since the last ' +
+        'snapshot." A name that is not in the setting is answered with the ' +
+        "names that are. A directory that cannot be read in full is reported as " +
+        "such, and no snapshot is recorded.",
       schema: ResultSchema,
       lifetime: "infinite" as const,
       garbageCollection: 20,
