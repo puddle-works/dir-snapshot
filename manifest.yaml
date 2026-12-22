@@ -5,6 +5,9 @@ description: "Record a snapshot of a directory named in a setting (relative path
 repository: "https://github.com/puddle-works/dir-snapshot"
 license: MIT
 visibility: private
+labels:
+  - puddlerouter-recipe
+  - effects-read
 additionalFiles:
   - README.md
   - LICENSE
@@ -13,3 +16,4 @@ models:
   - dir_snapshot.ts
 workflows:
   - workflow-dir-snapshot.yaml
+  - workflow-dir-snapshot-recipe.yaml

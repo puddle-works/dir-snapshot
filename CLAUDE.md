@@ -142,10 +142,8 @@ These phrases were agreed for this app:
 - "what changed in vault": The files added, removed and changed in the directory named vault since its previous snapshot, with counts.
 - "snapshot vault": The same, after recording a new snapshot.
 
-No recipe was drafted, so they don't reach it yet. The recipe's piece "name" is a word, and the example phrases can't show which word it is, so the pattern has to be written by hand.
-
-If the app can answer them with one method after all, write
-`workflows/workflow-dir-snapshot-recipe.yaml` by hand, list it in `manifest.yaml` and
-label the manifest `puddlerouter-recipe`. Readiness then checks it.
-
-<!-- END puddleworks-factory app section -->
+`workflows/workflow-dir-snapshot-recipe.yaml` sends them to `run`, whose one
+item holds the whole answer, since a recipe shows only 20 items of a list. You
+may widen its `pattern`, but must not drop an example phrase. It has 10 s to
+answer before the router gives up on it. Any single word is taken as a name,
+and one that isn't set is answered with the names that are.

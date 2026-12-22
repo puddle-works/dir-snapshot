@@ -1,0 +1,35 @@
+id: 80eab7ce-0a54-40e9-8ab6-44868f466516
+name: "@puddleworks/dir-snapshot-recipe"
+description: "Answer the phrases agreed for dir-snapshot."
+version: 1
+tags:
+  maxReruns: "3"
+  maxWallClock: "1m"
+  puddlerouterRecipe: '{"id":"dir-snapshot","extension":"@puddleworks/dir-snapshot","pattern":"^(?:what changed in|snapshot) ([\\w.-]*[\\w-])(?: ?[?.!]+)?$","dataName":"result","inputs":{"name":{"capture":1,"as":"word"}},"each":{"path":"items","line":"{text}"},"template":"{lines}","empty":"Nothing changed since the last snapshot.","source":{"url":"http://127.0.0.1:3002/requests/baf3c788-a142-4fd2-8c94-3193c8c919fa","version":1}}'
+
+inputs:
+  type: object
+  properties:
+    name:
+      type: string
+      description: "The name of a directory in the directories setting, such as vault."
+  required:
+    - name
+
+jobs:
+  - name: main
+    description: "Run dir-snapshot once for a phrase agreed for it."
+    dependsOn: []
+    weight: 0
+    steps:
+      - name: run
+        description: "One result per run: the directory name, the numbers and times of the two snapshots compared, counts of files added, removed, changed and moved, and the path of each, with its old path for a moved file and what differs (size, time or checksum) for a changed one. Moved files are listed only when both snapshots have checksums. Every snapshot taken is numbered and kept in swamp data. On the first snapshot of a name it says there is no earlier snapshot to compare with, and records this one. When nothing changed: \"Nothing changed since the last snapshot.\" A name that is not in the setting is answered with the names that are. A directory that cannot be read in full is reported as such, and no snapshot is recorded."
+        dependsOn: []
+        weight: 0
+        allowFailure: false
+        task:
+          type: model_method
+          modelIdOrName: dir-snapshot-model
+          methodName: run
+          inputs:
+            name: ${{ inputs.name }}
